@@ -1,0 +1,32 @@
+# заменить your-domain.com на свой домен
+
+your-domain.com {
+
+    root * /var/www/html/public
+    file_server
+
+    # WebSocket
+    handle /app/* {
+        reverse_proxy reverb:8080
+    }
+
+    handle /apps/* {
+        reverse_proxy reverb:8080
+    }
+
+    handle /build/* {
+        file_server
+    }
+
+    # PHP
+    handle {
+        try_files {path} /index.php
+        php_fastcgi app:9000
+    }
+
+    encode gzip
+
+    log {
+        output file /var/log/caddy/access.log
+    }
+}

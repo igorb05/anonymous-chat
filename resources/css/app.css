@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tiny5&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-press-start: 'Press Start 2P', system-ui;
+    --font-play: 'Play', sans-serif;
+    --font-tiny: 'Tiny5', sans-serif;
+
+    --color-steel-blue-50: #f4f7fb;
+    --color-steel-blue-100: #e9eef5;
+    --color-steel-blue-200: #cedce9;
+    --color-steel-blue-300: #a2bdd7;
+    --color-steel-blue-400: #709ac0;
+    --color-steel-blue-500: #5283af;
+    --color-steel-blue-600: #3c658d;
+    --color-steel-blue-700: #315173;
+    --color-steel-blue-800: #2c4660;
+    --color-steel-blue-900: #293b51;
+    --color-steel-blue-950: #1b2736;
+
+    --color-trendy-green-50: #fbfbea;
+    --color-trendy-green-100: #f6f7d0;
+    --color-trendy-green-200: #ecefa7;
+    --color-trendy-green-300: #dce274;
+    --color-trendy-green-400: #c9d348;
+    --color-trendy-green-500: #acb82a;
+    --color-trendy-green-600: #84901d;
+    --color-trendy-green-700: #65701b;
+    --color-trendy-green-800: #51591b;
+    --color-trendy-green-900: #444c1b;
+    --color-trendy-green-950: #24290a;
+
+    --color-calypso-50: #ebfeff;
+    --color-calypso-100: #cdfaff;
+    --color-calypso-200: #a1f3ff;
+    --color-calypso-300: #5fe8ff;
+    --color-calypso-400: #17d2f9;
+    --color-calypso-500: #00b5df;
+    --color-calypso-600: #008fbb;
+    --color-calypso-700: #076e91;
+    --color-calypso-800: #105d7a;
+    --color-calypso-900: #124d67;
+    --color-calypso-950: #053147;
+
+    --color-moody-blue-50: #eff1fe;
+    --color-moody-blue-100: #e1e6fe;
+    --color-moody-blue-200: #c9d0fc;
+    --color-moody-blue-300: #a8b2f9;
+    --color-moody-blue-400: #868af3;
+    --color-moody-blue-500: #706cec;
+    --color-moody-blue-600: #5c4cdf;
+    --color-moody-blue-700: #4f3ec4;
+    --color-moody-blue-800: #41349f;
+    --color-moody-blue-900: #38317e;
+    --color-moody-blue-950: #221d49;
+
+}
+
+* {
+    font-family: 'Play', sans-serif;
+}
+
+::selection {
+    background: var(--color-trendy-green-400);
+}
+
+.bg-crt {
+    background-color: #080c08;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(172, 184, 42, 0.022) 3px,
+        rgba(172, 184, 42, 0.022) 4px
+    );
+}
+
+.bg-crt::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.28;
+}
+
+.bg-crt > * {
+    position: relative;
+    z-index: 1;
+}
+
+.shadow-btn {
+    box-shadow: 4px 4px 0 0 rgba(172, 184, 42, 1);
+}
+
+

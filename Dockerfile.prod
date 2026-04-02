@@ -1,0 +1,37 @@
+FROM php:8.4-fpm-alpine
+
+RUN apk add --no-cache \
+    postgresql-dev \
+    nodejs \
+    npm \
+    autoconf \
+    g++ \
+    make \
+    && docker-php-ext-install pdo pdo_pgsql opcache pcntl
+
+RUN pecl install redis && docker-php-ext-enable redis
+
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+COPY . .
+
+RUN rm -f public/hot bootstrap/cache/packages.php bootstrap/cache/services.php
+
+RUN composer install --no-dev --optimize-autoloader
+
+RUN npm ci && npm run build
+
+RUN chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
+
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# выполняется при каждом контейнера
+ENTRYPOINT ["docker-entrypoint.sh"]
+
+RUN rm -f bootstrap/cache/packages.php bootstrap/cache/services.php
+
+CMD ["php-fpm"]
